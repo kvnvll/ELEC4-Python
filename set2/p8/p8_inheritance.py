@@ -43,9 +43,9 @@ class Teacher(Person):
 
 
 def main():
-    person1 = Student("Kevin Vila", 21, "2026-001", "Information Technology")
-    person2 = Teacher("Maria Santos", 35, "Programming", "IT Department")
-    person3 = Student("Aaron Legayo", 22, "2026-002", "Information Technology")
+    person1 = Student("Kevin Vila", 21, "23-LN-5157", "Information Technology")
+    person2 = Teacher("John Jhoronjon", 38, "Programming", "IT Department")
+    person3 = Student("Mark Lang", 22, "23-LN-1234", "Information Technology")
 
     people = [person1, person2, person3]
 

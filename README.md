@@ -29,6 +29,8 @@
 
 ## How to Run
 
+Run these commands from the repository's root folder.
+
 ### Set 1
 
 ```powershell
@@ -42,16 +44,16 @@ python set1/p4/p4_safe_menu.py
 
 ```powershell
 python set2/p5/p5_file_system.py
-python set2/p6/p6_recursion_toolkit.py
+python set2/p6/p6_recursion.py
 python set2/p7/p7_classes.py
-python set2/p8/p8_inheritance_polymorphism.py
+python set2/p8/p8_inheritance.py
 ```
 
 ---
 
 ## Screenshots
 
-Screenshots for each activity are placed in their respective folders.
+Screenshots are stored in the `screenshots` folder inside each activity folder.
 
 ### Set 1
 
@@ -75,19 +77,23 @@ Screenshots for each activity are placed in their respective folders.
 
 **P5 - Student Information File System**
 
-Screenshots are located in `set2/p5/`.
+![P5 Screenshot 1](set2/p5/screenshots/p5_screenshot1.png)
+
+![P5 Screenshot 2](set2/p5/screenshots/p5_screenshot2.png)
 
 **P6 - Recursion Toolkit**
 
-Screenshots are located in `set2/p6/`.
+![P6 Screenshot 1](set2/p6/screenshots/p6_screenshot1.png)
+
+![P6 Screenshot 2](set2/p6/screenshots/p6_screenshot2.png)
 
 **P7 - Student Management System with Classes**
 
-Screenshots are located in `set2/p7/`.
+![P7 Output](set2/p7/screenshots/p7_screenshot1.png)
 
 **P8 - Inheritance and Polymorphism**
 
-Screenshots are located in `set2/p8/`.
+![P8 Output](set2/p8/screenshots/p8_screenshots.png)
 
 ---
 

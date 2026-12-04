@@ -63,12 +63,12 @@ class Section:
 
 
 def main():
-    subject = Subject("IT101", "Introduction to Programming")
+    subject = Subject("ELEC 4", "Python")
     section = Section("IV-BSIT C", subject)
 
-    student1 = Student("2026-001", "Kevin Vila", "BSIT", 90)
-    student2 = Student("2026-002", "Aaron Legayo", "BSIT", 88)
-    student3 = Student("2026-003", "James Cabaluna", "BSIT", 92)
+    student1 = Student("23-LN-5157", "Kevin Vila", "BSIT", 90)
+    student2 = Student("23-LN-1234", "Aaron Legayo", "BSIT", 88)
+    student3 = Student("23-LN-5678", "James Cabaluna", "BSIT", 92)
 
     section.add_student(student1)
     section.add_student(student2)
