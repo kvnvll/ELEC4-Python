@@ -1,41 +1,34 @@
+# Name: VILA, KEVIN V.
+# Section: IV-BSIT C
+# Activity: P5 - Student Information File System
+# Date: December 2026
 
-# P5 - Student Information File System
-# VILA, KEVIN V.
-# IV-BSIT C
-
-import os
-
-FILE_NAME = "students.txt"
+FILE_NAME = "set2/p5/students.txt"
 
 
 def load_students():
     students = []
-
     try:
-        with open(FILE_NAME, "r") as file:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
             for line in file:
-                data = line.strip().split("|")
-
-                if len(data) == 4:
-                    student = {
-                        "id": data[0],
-                        "name": data[1],
-                        "course": data[2],
-                        "average": float(data[3])
-                    }
-                    students.append(student)
-
+                parts = line.strip().split("|")
+                if len(parts) == 4:
+                    try:
+                        students.append({
+                            "id": parts[0],
+                            "name": parts[1],
+                            "course": parts[2],
+                            "average": float(parts[3])
+                        })
+                    except ValueError:
+                        print("Skipping a record with an invalid average.")
     except FileNotFoundError:
-        print("Student file not found. A new file will be created.")
-
-    except ValueError:
-        print("Some records contain invalid average values.")
-
+        print("No existing student file found. Starting with empty records.")
     return students
 
 
 def save_students(students):
-    with open(FILE_NAME, "w") as file:
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
         for student in students:
             file.write(
                 f"{student['id']}|{student['name']}|"
@@ -45,23 +38,26 @@ def save_students(students):
 
 def add_student(students):
     student_id = input("Enter Student ID: ").strip()
-
+    if not student_id:
+        print("Student ID is required.")
+        return
     if any(student["id"] == student_id for student in students):
-        print("Student ID already exists.")
+        print("Student ID already exists!")
         return
 
-    name = input("Enter Student Name: ").strip()
-    course = input("Enter Course and Section: ").strip()
+    name = input("Enter Full Name: ").strip()
+    course = input("Enter Course/Section: ").strip()
+    if not name or not course or any("|" in value for value in (student_id, name, course)):
+        print("All fields are required. The | character is not allowed.")
+        return
 
     try:
-        average = float(input("Enter Average Grade: "))
-
-        if average < 0 or average > 100:
+        average = float(input("Enter General Average: "))
+        if not 0 <= average <= 100:
             print("Average must be between 0 and 100.")
             return
-
     except ValueError:
-        print("Please enter a valid number.")
+        print("Invalid average. Please enter a number.")
         return
 
     students.append({
@@ -70,89 +66,84 @@ def add_student(students):
         "course": course,
         "average": average
     })
-
     save_students(students)
-    print("Student added successfully.")
+    print("Student record successfully saved!")
 
 
 def display_students(students):
     if not students:
-        print("No student records found.")
+        print("No student records available.")
         return
 
-    print("\nSTUDENT RECORDS")
-
+    print("\n===== STUDENT RECORDS =====")
     for student in students:
-        print("-------------------------")
-        print("Student ID:", student["id"])
-        print("Name:", student["name"])
-        print("Course and Section:", student["course"])
-        print("Average:", student["average"])
+        print(f"Student ID: {student['id']}")
+        print(f"Name: {student['name']}")
+        print(f"Course/Section: {student['course']}")
+        print(f"General Average: {student['average']}")
+        print("---------------------------")
 
 
 def search_student(students):
     student_id = input("Enter Student ID to search: ").strip()
-
     for student in students:
         if student["id"] == student_id:
-            print("\nStudent Found")
-            print("Student ID:", student["id"])
-            print("Name:", student["name"])
-            print("Course and Section:", student["course"])
-            print("Average:", student["average"])
+            print("\n===== STUDENT FOUND =====")
+            print(f"Student ID: {student['id']}")
+            print(f"Name: {student['name']}")
+            print(f"Course/Section: {student['course']}")
+            print(f"General Average: {student['average']}")
             return
-
-    print("Student not found.")
+    print("Student not found!")
 
 
 def update_student(students):
     student_id = input("Enter Student ID to update: ").strip()
-
     for student in students:
         if student["id"] == student_id:
-            print("Student found.")
-            print("Leave the field blank to keep its current value.")
-
-            name = input("New Name: ").strip()
-            course = input("New Course and Section: ").strip()
-            average_input = input("New Average: ").strip()
+            print("Leave a field blank to keep its current value.")
+            name = input("New Full Name: ").strip()
+            course = input("New Course/Section: ").strip()
+            average_input = input("New General Average: ").strip()
 
             if name:
+                if "|" in name:
+                    print("The | character is not allowed.")
+                    return
                 student["name"] = name
 
             if course:
+                if "|" in course:
+                    print("The | character is not allowed.")
+                    return
                 student["course"] = course
 
             if average_input:
                 try:
                     average = float(average_input)
-
-                    if 0 <= average <= 100:
-                        student["average"] = average
-                    else:
-                        print("Invalid average. Previous average kept.")
-
+                    if not 0 <= average <= 100:
+                        print("Average must be between 0 and 100.")
+                        return
+                    student["average"] = average
                 except ValueError:
-                    print("Invalid number. Previous average kept.")
+                    print("Invalid average.")
+                    return
 
             save_students(students)
-            print("Student record updated.")
+            print("Student information successfully updated!")
             return
-
-    print("Student not found.")
+    print("Student not found!")
 
 
 def main():
     students = load_students()
-
     while True:
-        print("\nSTUDENT INFORMATION FILE SYSTEM")
+        print("\n===== STUDENT INFORMATION SYSTEM =====")
         print("1. Add Student")
-        print("2. Display Students")
-        print("3. Search Student")
-        print("4. Update Student")
+        print("2. Display All Students")
+        print("3. Search Student by ID")
+        print("4. Update Student Information")
         print("5. Exit")
-
         choice = input("Enter your choice: ")
 
         if choice == "1":
@@ -164,10 +155,10 @@ def main():
         elif choice == "4":
             update_student(students)
         elif choice == "5":
-            print("Program ended.")
+            print("Program closed. Goodbye!")
             break
         else:
-            print("Invalid choice. Please try again.")
+            print("Invalid choice. Please select 1 to 5.")
 
 
 if __name__ == "__main__":

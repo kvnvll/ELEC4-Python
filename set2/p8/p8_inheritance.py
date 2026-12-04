@@ -1,7 +1,7 @@
-
-# P8 - Inheritance and Polymorphism
-# VILA, KEVIN V.
-# IV-BSIT C
+# Name: VILA, KEVIN V.
+# Section: IV-BSIT C
+# Activity: P8 - Inheritance and Polymorphism
+# Date: December 2026
 
 
 class Person:
@@ -10,7 +10,7 @@ class Person:
         self.age = age
 
     def introduce(self):
-        print(f"Hello, my name is {self.name}.")
+        print(f"Hello! My name is {self.name}.")
         print(f"I am {self.age} years old.")
 
 
@@ -21,62 +21,35 @@ class Student(Person):
         self.course = course
 
     def introduce(self):
-        print("\n===== STUDENT INTRODUCTION =====")
-        print(f"Hello, I am {self.name}.")
+        print("\n===== STUDENT INFORMATION =====")
+        print(f"Hello! My name is {self.name}.")
         print(f"Age: {self.age}")
         print(f"Student ID: {self.student_id}")
         print(f"Course: {self.course}")
 
 
 class Teacher(Person):
-    def __init__(self, name, age, employee_id, subject):
+    def __init__(self, name, age, subject, department):
         super().__init__(name, age)
-        self.employee_id = employee_id
         self.subject = subject
+        self.department = department
 
     def introduce(self):
-        print("\n===== TEACHER INTRODUCTION =====")
-        print(f"Hello, I am {self.name}.")
+        print("\n===== TEACHER INFORMATION =====")
+        print(f"Hello! My name is {self.name}.")
         print(f"Age: {self.age}")
-        print(f"Employee ID: {self.employee_id}")
         print(f"Subject: {self.subject}")
+        print(f"Department: {self.department}")
 
 
 def main():
-    student1 = Student(
-        "Kevin Vila",
-        21,
-        "2026-001",
-        "BS Information Technology"
-    )
+    person1 = Student("Kevin Vila", 21, "2026-001", "Information Technology")
+    person2 = Teacher("Maria Santos", 35, "Programming", "IT Department")
+    person3 = Student("Aaron Legayo", 22, "2026-002", "Information Technology")
 
-    student2 = Student(
-        "Juan Dela Cruz",
-        20,
-        "2026-002",
-        "BS Information Technology"
-    )
+    people = [person1, person2, person3]
 
-    teacher1 = Teacher(
-        "Maria Santos",
-        35,
-        "T-101",
-        "Python Programming"
-    )
-
-    teacher2 = Teacher(
-        "Pedro Reyes",
-        40,
-        "T-102",
-        "Database Management"
-    )
-
-    people = [student1, student2, teacher1, teacher2]
-
-
-
-    print("===== PEOPLE INFORMATION =====")
-
+    print("===== PERSON INTRODUCTIONS =====")
     for person in people:
         person.introduce()
 
